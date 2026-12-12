@@ -1,32 +1,84 @@
-# UNIVERSITY ZERO TRUST
+# Üniversite Ağı İçin Sıfır Güven (Zero Trust) Mimarisi
 
-## Üniversite Ağları İçin Sıfır Güven Güvenlik Mimarisi
+## 1. Proje Hakkında
 
-### 1. Proje Hakkında
+Bu proje, üniversite ağlarında kullanıcıların ve cihazların erişimlerini kontrol etmek amacıyla Sıfır Güven (Zero Trust) yaklaşımını temel alan eğitim amaçlı bir Python simülasyonudur.
 
-Bu proje, üniversite bilgisayar ağlarında bilgi güvenliğini artırmak amacıyla Zero Trust (Sıfır Güven) güvenlik yaklaşımını araştırmayı ve örnek bir erişim kontrol sistemi geliştirmeyi amaçlamaktadır.
+Sıfır Güven yaklaşımında hiçbir kullanıcıya veya cihaza otomatik olarak güvenilmez. Her erişim isteği belirlenen güvenlik kurallarına göre değerlendirilir.
 
-### 2. Projenin Amacı
+## 2. Projenin Amacı
 
-Öğrenci, akademisyen, idari personel ve misafir kullanıcıların sistem kaynaklarına erişimini kimlik, yetki ve güvenlik kontrollerine göre değerlendiren örnek bir mimari tasarlamaktır.
+Üniversite bilgi sistemlerinde öğrenci, akademisyen, idari personel ve misafir kullanıcıların yalnızca yetkili oldukları kaynaklara erişmesini sağlamaktır.
 
-### 3. Projenin Kapsamı
+Bu amaçla:
+- Kullanıcı kimliği kontrol edilir.
+- Çok faktörlü kimlik doğrulama (MFA) durumu incelenir.
+- Cihazın güvenilir olup olmadığı kontrol edilir.
+- Kullanıcı rolüne göre erişim izni verilir veya reddedilir.
+- Öğrencilerin yalnızca kendi notlarını görüntülemesine izin verilir.
 
-- Kullanıcı kimliklerinin kontrol edilmesi
-- Çok faktörlü doğrulama (MFA) yaklaşımının modellenmesi
-- Cihaz güvenilirliğinin değerlendirilmesi
-- Kullanıcı rollerine göre erişim yetkilerinin belirlenmesi
-- Yetkisiz erişim girişimlerinin engellenmesi
-
-### 4. Kullanılan Teknolojiler
+## 3. Kullanılan Teknolojiler
 
 - Python
+- unittest test modülü
 - Visual Studio Code
-- GitHub
-- Markdown
+- Git ve GitHub
+- NIST Zero Trust belgeleri
 
-### 5. Proje Türü
+## 4. Proje Dosya Yapısı
 
-Eğitim ve araştırma amaçlı bir yazılım geliştirme ve güvenlik simülasyonu projesidir.
+```text
+universite-sifir-guvenlik/
+│
+├── docs/
+│   ├── access-matrix.md
+│   ├── architecture.md
+│   ├── research.md
+│   └── test-results.md
+│
+├── src/
+│   └── access_control.py
+│
+├── tests/
+│   └── test_access_control.py
+│
+├── .gitignore
+└── README.md
+```
 
-**Not:** Bu çalışma gerçek bir üniversite ağına uygulanmış üretim sistemi değil, Zero Trust yaklaşımını açıklamak ve temel erişim kontrolünü göstermek amacıyla hazırlanan bir prototiptir.
+## 5. Programın Çalıştırılması
+
+Proje klasöründe terminal açılarak aşağıdaki komut çalıştırılabilir:
+
+```bash
+python src/access_control.py
+```
+
+Testleri çalıştırmak için:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## 6. Test Sonuçları
+
+Proje kapsamında 12 farklı test senaryosu uygulanmıştır.
+
+Son test çalıştırmasında:
+- Toplam test: 12
+- Başarılı test: 12
+- Başarısız test: 0
+
+Test sonuçlarının ayrıntıları `docs/test-results.md` dosyasında bulunmaktadır.
+
+## 7. Projenin Sınırlılıkları
+
+Bu çalışma eğitim amaçlı bir simülasyondur. Gerçek bir üniversite ağına bağlı değildir. MFA ve cihaz güvenilirliği kontrolleri örnek veriler üzerinden gerçekleştirilmiştir. Gerçek bir sistemde merkezi kimlik doğrulama, gerçek MFA altyapısı ve gelişmiş cihaz güvenlik kontrolleri gereklidir.
+
+## 8. Kaynaklar
+
+Projenin araştırma bölümü ve kullanılan NIST kaynakları `docs/research.md` dosyasında açıklanmıştır.
+
+## 9. Sonuç
+
+Bu proje ile Sıfır Güven yaklaşımının üniversite ağlarında erişim kontrolü amacıyla nasıl uygulanabileceği Python üzerinden örneklendirilmiştir. Test sonuçları, tanımlanan erişim kurallarının simülasyon içerisinde doğru çalıştığını göstermektedir.

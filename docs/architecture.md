@@ -58,23 +58,30 @@ Bu mimarinin temel hedefi, üniversite bilgi sistemlerinde yetkisiz erişim risk
 
 Bu proje, Zero Trust yaklaşımının temel prensiplerini göstermek amacıyla geliştirilmiş eğitim amaçlı bir prototiptir. Gerçek bir ağ altyapısına bağlanmamaktadır. MFA, cihaz güvenilirliği ve erişim kararları örnek veriler üzerinden simüle edilmektedir.
 
-
 ## 7. Zero Trust Mimari Diyagramı
+
+Aşağıdaki diyagramda üniversite ağı için tasarlanan örnek
+Zero Trust mimarisi gösterilmektedir.
 
 ```mermaid
 flowchart TD
-    A["Üniversite Kullanıcısı"] --> B["Kimlik Doğrulama"]
-    B --> C["MFA Kontrolü"]
-    C --> D["Cihaz Güvenilirliği Kontrolü"]
-    D --> E["PE - Policy Engine"]
-    E --> F["PA - Policy Administrator"]
-    F --> G["PEP - Policy Enforcement Point"]
-    G -->|İzin| H["Korunan Üniversite Kaynakları"]
-    G -->|Ret| I["Erişim Engellendi"]
+    U["Üniversite Kullanıcısı"] --> D["Kullanıcı ve Cihaz Bilgileri"]
+    D --> A["Kimlik Doğrulama ve MFA"]
+    A --> PE["Policy Engine (PE)"]
 
-    H --> J["Öğrenci Bilgi Sistemi"]
-    H --> K["Akademik Sistem"]
-    H --> L["Personel Bilgi Sistemi"]
-```
+    subgraph PDP["Policy Decision Point (PDP)"]
+        PE
+        PA["Policy Administrator (PA)"]
+        PE --> PA
+    end
 
-Bu diyagram, projemizdeki örnek erişim kontrol sürecini göstermektedir. Gerçek Zero Trust mimarisinde PDP, Policy Engine (PE) ve Policy Administrator (PA) bileşenlerinden oluşur; PEP ise erişim kararını uygular.
+    PA --> PEP["Policy Enforcement Point (PEP)"]
+
+    PEP -->|İzin| R["Korunan Üniversite Kaynakları"]
+    PEP -->|Ret| X["Erişim Engellendi"]
+
+    R --> S["Öğrenci Bilgi Sistemi"]
+    R --> K["Akademik Sistem"]
+    R --> P["Personel Bilgi Sistemi"]
+
+

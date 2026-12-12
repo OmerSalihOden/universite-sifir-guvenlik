@@ -1,37 +1,64 @@
+
 # ZERO TRUST PROJESİ - TEST SONUÇLARI
 
 ## 1. Test Hakkında
 
-Bu çalışmada üniversite ağları için geliştirilen Zero Trust erişim kontrol prototipinin temel güvenlik kontrolleri Python unittest modülü kullanılarak test edilmiştir.
+Geliştirilen erişim kontrol uygulamasının doğru çalışıp çalışmadığını
+kontrol etmek amacıyla Python unittest modülünü kullandım.
 
-## 2. Test Senaryoları
+Yaptığım testlerde öğrenci, akademisyen, idari personel ve misafir
+kullanıcıların erişim işlemleri incelendi.
+
+## 2. Test Sonuçları
 
 | No | Test Senaryosu | Beklenen Sonuç | Gerçekleşen Sonuç |
 |---|---|---|---|
-| 1 | Akademisyenin yetkili işlemi | İzin verilmeli | Başarılı |
-| 2 | MFA doğrulamasının başarısız olması | Erişim reddedilmeli | Başarılı |
-| 3 | Öğrencinin kendi notlarına erişmesi | İzin verilmeli | Başarılı |
-| 4 | Öğrencinin idari kayıtlara erişmesi | Erişim reddedilmeli | Başarılı |
-| 5 | Öğrencinin başka öğrencinin notlarına erişmesi | Erişim reddedilmeli | Başarılı |
-| 6 | Kayıtlı olmayan kullanıcının erişimi | Erişim reddedilmeli | Başarılı |
-| 7 | Güvenilmeyen cihazdan erişim | Erişim reddedilmeli | Başarılı |
+| 1 | Akademisyenin not yönetimi | İzin | İzin |
+| 2 | MFA başarısızlığı | Ret | Ret |
+| 3 | Öğrencinin kendi notlarını görmesi | İzin | İzin |
+| 4 | Öğrencinin idari kayıtlara erişmesi | Ret | Ret |
+| 5 | Başka öğrencinin notlarına erişme | Ret | Ret |
+| 6 | Kayıtlı olmayan kullanıcı | Ret | Ret |
+| 7 | Güvenilmeyen cihaz | Ret | Ret |
+| 8 | Öğrencinin ders programını görmesi | İzin | İzin |
+| 9 | Akademisyenin derslerini görmesi | İzin | İzin |
+| 10 | Personelin idari kayıtlara erişmesi | İzin | İzin |
+| 11 | Misafirin genel bilgileri görmesi | İzin | İzin |
+| 12 | Misafirin idari kayıtlara erişmesi | Ret | Ret |
 
-## 3. Test Sonuçları
+## 3. Genel Sonuç
 
-Toplam 7 otomatik test gerçekleştirilmiştir. Testlerin tamamı başarıyla sonuçlanmıştır.
+- Toplam test sayısı: 12
+- Başarılı test sayısı: 12
+- Başarısız test sayısı: 0
 
-- Toplam test: 7
-- Başarılı test: 7
-- Başarısız test: 0
+Testler yerel bilgisayarda çalıştırılmış ve bütün senaryolar
+başarıyla tamamlanmıştır.
 
 ## 4. Değerlendirme
 
-Test sonuçları, geliştirilen prototipin tanımlanan erişim kontrol kurallarına uygun çalıştığını göstermektedir.
+Test sonuçlarına göre uygulama, kullanıcı rollerine göre
+tanımlanan erişim kurallarını doğru şekilde uygulamıştır.
 
-Kullanıcı rolü, MFA durumu, cihaz güvenilirliği ve öğrenciye ait veri kontrolü değerlendirilmiştir.
+Öğrencinin başka bir öğrencinin notlarına erişmesi ve misafirin
+idari kayıtlara ulaşması engellenmiştir.
 
-## 5. Sınırlılıklar
+MFA doğrulaması başarısız olduğunda ve cihaz güvenilir
+olmadığında da erişim reddedilmiştir.
 
-Testler yerel bilgisayarda çalışan eğitim amaçlı Python prototipi üzerinde gerçekleştirilmiştir. Gerçek bir MFA servisi, cihaz güvenlik altyapısı veya üniversite bilgi sistemi bağlantısı kullanılmamıştır.
+## 5. Çalışmadan Çıkarılan Sonuçlar
 
-Bu nedenle sonuçlar gerçek bir üniversite ağı için güvenlik garantisi olarak değerlendirilmemelidir.
+1. Kullanıcıların yetkilerine göre farklı erişim haklarına sahip
+   olması, üniversite bilgilerinin korunması açısından önemlidir.
+
+2. Kullanıcının rolü uygun olsa bile MFA ve cihaz güvenilirliği
+   kontrollerinin yapılması ek güvenlik sağlar.
+
+## 6. Sınırlılıklar
+
+Bu çalışma eğitim amaçlı bir Python simülasyonudur.
+Gerçek bir üniversite ağına bağlanmamaktadır.
+
+MFA ve cihaz güvenilirliği örnek verilerle temsil edilmiştir.
+Gerçek bir sistemde kimlik doğrulama servisleri, cihaz
+güvenlik kontrolleri ve merkezi erişim yönetimi gerekir.
