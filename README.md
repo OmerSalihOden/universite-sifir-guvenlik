@@ -2,19 +2,19 @@
 
 ## 1. Proje Hakkında
 
-Bu proje, üniversite ağlarında kullanıcıların ve cihazların erişimlerini kontrol etmek amacıyla Sıfır Güven (Zero Trust) yaklaşımını temel alan eğitim amaçlı bir Python simülasyonudur.
+Bu proje, üniversite ağlarında kullanıcıların ve cihazların erişimlerini kontrol etmek için Sıfır Güven (Zero Trust) yaklaşımını temel alan eğitim amaçlı bir Python simülasyonudur.
 
-Sıfır Güven yaklaşımında hiçbir kullanıcıya veya cihaza otomatik olarak güvenilmez. Her erişim isteği belirlenen güvenlik kurallarına göre değerlendirilir.
+Sıfır Güven yaklaşımında hiçbir kullanıcıya veya cihaza doğrudan güvenilmez. Her erişim isteği belirlenen güvenlik kurallarına göre değerlendirilir.Kullanıcı sisteme giriş yaptıktan sonra bile kontrol mekanizması devam eder.
 
 ## 2. Projenin Amacı
 
-Üniversite bilgi sistemlerinde öğrenci, akademisyen, idari personel ve misafir kullanıcıların yalnızca yetkili oldukları kaynaklara erişmesini sağlamaktır.
+Projenin amacı, üniversite bilgi sistemlerinde öğrenci, akademisyen, idari personel ve misafir kullanıcıların yalnızca yetkili oldukları kaynaklara erişmesini sağlamaktır.
 
 Bu amaçla:
-- Kullanıcı kimliği kontrol edilir.
+- Kullanıcının kimliği kontrol edilir.
 - Çok faktörlü kimlik doğrulama (MFA) durumu incelenir.
 - Cihazın güvenilir olup olmadığı kontrol edilir.
-- Kullanıcı rolüne göre erişim izni verilir veya reddedilir.
+- Kullanıcının rolüne göre erişim izni verilir veya reddedilir.
 - Öğrencilerin yalnızca kendi notlarını görüntülemesine izin verilir.
 
 ## 3. Kullanılan Teknolojiler
@@ -73,12 +73,14 @@ Test sonuçlarının ayrıntıları `docs/test-results.md` dosyasında bulunmakt
 
 ## 7. Projenin Sınırlılıkları
 
-Bu çalışma eğitim amaçlı bir simülasyondur. Gerçek bir üniversite ağına bağlı değildir. MFA ve cihaz güvenilirliği kontrolleri örnek veriler üzerinden gerçekleştirilmiştir. Gerçek bir sistemde merkezi kimlik doğrulama, gerçek MFA altyapısı ve gelişmiş cihaz güvenlik kontrolleri gereklidir.
+Bu çalışma eğitim amaçlı bir simülasyondur ve gerçek bir üniversite ağına bağlı değildir. MFA ve cihaz güvenilirliği kontrolleri örnek veriler üzerinden yapılmaktadır. Gerçek bir sistemde merkezi kimlik doğrulama, gerçek MFA altyapısı ve gelişmiş cihaz güvenlik kontrolleri gereklidir.
 
-## 8. Kaynaklar
+## 8. Mimari Diyagram ve Kaynaklar
 
-Projenin araştırma bölümü ve kullanılan NIST kaynakları `docs/research.md` dosyasında açıklanmıştır.
+Zero Trust mimarisini gösteren diyagram `docs/architecture.md` dosyasında bulunmaktadır.
+
+Projenin araştırma bölümü ve yararlanılan NIST kaynakları ise `docs/research.md` dosyasında açıklanmıştır.
 
 ## 9. Sonuç
 
-Bu proje ile Sıfır Güven yaklaşımının üniversite ağlarında erişim kontrolü amacıyla nasıl uygulanabileceği Python üzerinden örneklendirilmiştir. Test sonuçları, tanımlanan erişim kurallarının simülasyon içerisinde doğru çalıştığını göstermektedir.
+Bu proje ile Sıfır Güven yaklaşımının üniversite ağlarında erişim kontrolü amacıyla nasıl kullanılabileceği Python üzerinden örneklendirilmiştir. Yapılan 12 testin başarılı olması, tanımlanan erişim kurallarının simülasyon içerisinde beklendiği gibi çalıştığını göstermektedir. Ancak bu sonuçlar gerçek bir üniversite ağında güvenliğin sağlandığını kanıtlamaz.

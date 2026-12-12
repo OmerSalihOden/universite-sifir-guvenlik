@@ -1,69 +1,84 @@
-# ZERO TRUST MİMARİSİ
+ZERO TRUST MİMARİSİ
 
-## 1. Mimari Hakkında
+1. Mimari Hakkında
 
-Zero Trust (Sıfır Güven), ağ içerisinde bulunan hiçbir kullanıcıya veya cihaza yalnızca konumundan dolayı güvenilmemesi gerektiğini savunan bir siber güvenlik yaklaşımıdır.
+Zero Trust, yani sıfır güven bir ağa bağlanan herkese doğrudan güvenilmemesi gerektiğini savunan, bağlandıktan sonra bile zaman zaman çok faktörlü kimlik doğrulaması yapan bir güvenlik yaklaşımıdır.
 
-Bu projede üniversite ağları için örnek bir Zero Trust mimarisi tasarlanmıştır. Sistemde öğrenci, akademisyen, idari personel ve misafir kullanıcıların erişimleri belirli güvenlik kurallarına göre değerlendirilmektedir.
+Bu projemde, üniversite ağı için örnek bir Zero Trust mimarisi hazırladım. Üniversitedeki öğrenci, akademisyen, idari personel ve misafir kullanıcıların hangi bilgilere yetkileri doğrultusunda erişebileceğini belirli kurallara göre kontrol ettim.
 
-## 2. Mimari Bileşenleri
 
-### 2.1. Kimlik Doğrulama
+2. Mimari Bileşenleri
 
-Sisteme erişmek isteyen kullanıcının kimliği kontrol edilir. Kullanıcının sistemde kayıtlı olması gerekir.
+2.1. Kimlik Doğrulama
 
-### 2.2. Çok Faktörlü Kimlik Doğrulama (MFA)
+Sisteme girmek isteyen kişinin kayıtlı bir kullanıcı olup olmadığı kontrol edilir. Böylece bilinmeyen kullanıcıların erişimi engellenir.
 
-Kullanıcının kimliğini birden fazla doğrulama yöntemiyle kontrol etme yaklaşımıdır. Bu projede MFA durumu örnek kullanıcı verileri üzerinden simüle edilmektedir.
+2.2. Çok Faktörlü Kimlik Doğrulama (MFA)
 
-### 2.3. Cihaz Güvenilirliği Kontrolü
+MFA, kullanıcının kimliğini birden fazla yöntemle doğrulamasını sağlar.Bunu yaparken de kullanıcı deneyimini bozmadan çalışır. Örneğin şifreye ek olarak telefona gönderilen bir doğrulama kodu kullanılabilir. Benim projemde bu kontrol gerçek bir servisle değil, örnek kullanıcı bilgileriyle gösterilmiştir.
 
-Sisteme bağlanan cihazın güvenilir olup olmadığı değerlendirilir. Prototipte bu kontrol örnek bir güvenilirlik değeri üzerinden yapılmaktadır.
+2.3. Cihaz Güvenilirliği Kontrolü
 
-### 2.4. Policy Engine (PE)
+Kullanıcının sisteme hangi cihazdan bağlandığı da önemlidir. Bu bölümde cihazın güvenilir olup olmadığı kontrol edilir. Projede bu işlem örnek bir değer üzerinden yapılmaktadır.
 
-Kullanıcının kimliği, rolü ve güvenlik koşullarına göre erişim izni verilip verilmeyeceğini değerlendiren karar bileşenidir.
+2.4. Policy Engine (PE)
 
-### 2.5. Policy Administrator (PA)
+Kullanıcının kimliğini, rolünü ve güvenlik durumunu değerlendirerek erişim izni verilip verilmeyeceğine karar veren bölümdür.
 
-Policy Engine tarafından verilen kararın uygulanmasını sağlayan bileşendir. Erişim oturumunun başlatılması veya sonlandırılması sürecini yönetir.
+2.5. Policy Administrator (PA)
 
-### 2.6. Policy Enforcement Point (PEP)
+Policy Engine tarafından verilen kararın uygulanması için gerekli işlemleri yönetir. Erişim oturumunun başlatılması veya sonlandırılmasında görev alır.
 
-Erişim kararını uygulayan ve korunan kaynaklara erişimi kontrol eden bileşendir.
+2.6. Policy Enforcement Point (PEP)
 
-## 3. Sistemin Çalışma Mantığı
+Verilen erişim kararını uygulayan bölümdür. Kullanıcının korunan kaynaklara ulaşmasına izin verir veya erişimi engeller.
 
-1. Kullanıcı sisteme erişim talebi gönderir.
-2. Kullanıcının kimliği kontrol edilir.
-3. MFA doğrulama durumu değerlendirilir.
-4. Cihazın güvenilirlik durumu kontrol edilir.
-5. Kullanıcının rolüne ve erişmek istediği kaynağa göre izin değerlendirmesi yapılır.
-6. Erişim kararı uygulanır.
-7. Yetkisiz erişim talepleri reddedilir.
+3. Sistemin Çalışma Mantığı
 
-## 4. Üniversite İçin Korunan Kaynaklar
+Hazırladığım mimarinin çalışma sırası şu şekildedir:
 
-- Öğrenci Bilgi Sistemi
-- Akademik Bilgi Sistemi
-- Personel Bilgi Sistemi
-- Ders ve sınav kayıtları
-- Üniversiteye ait yönetimsel veriler
+Kullanıcı üniversite sistemine erişmek ister.
 
-## 5. Mimari Hedefi
+Öncelikle kullanıcının kayıtlı olup olmadığı kontrol edilir.
 
-Bu mimarinin temel hedefi, üniversite bilgi sistemlerinde yetkisiz erişim riskini azaltmak, kullanıcıların yalnızca yetkili oldukları kaynaklara erişmesini sağlamak ve erişim kararlarını güvenlik koşullarına göre değerlendirmektir.
+MFA doğrulama durumu incelenir.
 
-## 6. Prototipin Sınırları
+Kullanıcının kullandığı cihazın güvenilir olup olmadığına bakılır.
 
-Bu proje, Zero Trust yaklaşımının temel prensiplerini göstermek amacıyla geliştirilmiş eğitim amaçlı bir prototiptir. Gerçek bir ağ altyapısına bağlanmamaktadır. MFA, cihaz güvenilirliği ve erişim kararları örnek veriler üzerinden simüle edilmektedir.
+Kullanıcının rolüne ve yapmak istediği işleme göre yetkisi kontrol edilir.
 
-## 7. Zero Trust Mimari Diyagramı
+Erişim kararı uygulanır.
 
-Aşağıdaki diyagramda üniversite ağı için tasarlanan örnek
-Zero Trust mimarisi gösterilmektedir.
+Kurallara uygun olmayan erişim istekleri reddedilir.
 
-```mermaid
+4. Üniversite İçin Korunan Kaynaklar
+
+Projede üniversitede bulunabilecek şu bilgi sistemlerini örnek olarak ele aldım:
+
+Öğrenci Bilgi Sistemi
+
+Akademik Bilgi Sistemi
+
+Personel Bilgi Sistemi
+
+Ders ve sınav kayıtları
+
+Üniversiteye ait yönetimsel bilgiler
+
+5. Mimari Hedefi
+
+Bu mimariyi hazırlarken amacım, üniversitedeki her kullanıcının yalnızca yetkili olduğu bilgilere ulaşmasını sağlamaktı. Böylece öğrencilerin, akademisyenlerin ve personelin bilgilerine yetkisiz kişilerin erişme riskini azaltmayı hedefledim.
+
+6. Prototipin Sınırları
+
+Bu proje, Zero Trust yaklaşımını daha iyi anlamak ve örneklemek için hazırlanmış bir prototiptir. Gerçek bir üniversite ağına bağlı değildir.
+
+MFA ve cihaz güvenilirliği kontrolleri örnek verilerle yapılmaktadır. Gerçek bir sistemde bu kontrollerin çalışması için ilgili güvenlik servislerinin ve ağ altyapısının kurulması gerekir.
+
+7. Zero Trust Mimari Diyagramı
+
+Aşağıdaki diyagramda üniversite ağı için hazırladığım örnek mimari gösterilmektedir.
+
 flowchart TD
     U["Üniversite Kullanıcısı"] --> D["Kullanıcı ve Cihaz Bilgileri"]
     D --> A["Kimlik Doğrulama ve MFA"]
@@ -83,6 +98,6 @@ flowchart TD
     R --> S["Öğrenci Bilgi Sistemi"]
     R --> K["Akademik Sistem"]
     R --> P["Personel Bilgi Sistemi"]
-    ```
+
 
 

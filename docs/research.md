@@ -1,95 +1,72 @@
+Sıfır Güven (Zero Trust) Yaklaşımı Araştırması
 
+1. Çalışmanın Amacı
 
-## 1. Çalışmanın Amacı
+Bu projeye başlarken farklı yetkiye sahip kişiler tarafından ortak kullanılan üniversite bilgi sisteminin halihazırda ne tür bir güvenlik sistemine sahip olduğunu ve nasıl daha geliştirilebileceğimi  düşünerek araştırmaya başladım.Üniversitede öğrenciler, akademisyenler, idari personel ve misafirler farklı istemi kullanıyor ancak herkesin her bilgiye ulaşabilmesi güvenllik açısından sorun oluşturabilir.
 
-Bu çalışmada üniversite ağlarında kullanılan bilgi sistemlerine erişimin
-daha güvenli hâle getirilmesi için Zero Trust (Sıfır Güven) yaklaşımı
-inceledim.
+Ben de bu soruna çözüm olarak Zero Trust(Sıfır Güven) mimarisini ele aldım.Amacım kullanıcıların yetkisinin ne olduğunu ve sadece gerekli bilgilere erişmesini sağlayan sistemi oluşturmaktı.
 
-Üniversitelerde öğrenciler, akademisyenler, idari personel ve misafir
-kullanıcılar farklı bilgilere erişmektedir. Her kullanıcının bütün
-bilgilere ulaşabilmesi güvenlik açısından risklidir.
+2. Zero Trust Nedir?
 
-Bu nedenle kullanıcıların kimlikleri ve erişmek istedikleri kaynaklar
-kontrol edilerek daha güvenli örnek bir erişim kontrol sistemi tasarladım.
+Zero Trust, Türkçede sıfır güven anlamına gelir. Bu yaklaşımın ana fikri, sisteme bağlanan herkese doğrudan güvenip kapıları açmamasıdır.Yani bir kullanıcının üniversite ağına bağl olması onun bütün bilgilere erişebileceği anlamına gelmemektedir.
 
-## 2. Zero Trust Nedir?
+NIST'in SP 800-207 belgesinde de kullanıcıların ve cihazların doğrulanması, erişim izinlerinin kontrol edilmesi ve kaynakların korunması gibi konular anlatılmaktadır.
 
-Zero Trust, Türkçede Sıfır Güven olarak adlandırılan bir siber güvenlik
-yaklaşımıdır. Bu yaklaşımda bir kullanıcıya veya cihaza yalnızca
-üniversitenin ağına bağlı olduğu için güvenilmez.
+Kısacası kullanıcı sisteme giriş yaptıktan sonra bile güvenlik doğrulaması bitmemeli,hangi bilgiye ulaşmak istediğine göre kontrol edilmelidir.
 
-NIST'in SP 800-207 belgesinde kullanıcı ve cihaz kimliklerinin
-doğrulanması, erişim yetkisinin değerlendirilmesi ve kaynakların
-korunması temel konular arasında ele alınmaktadır.
+3. Üniversite Ağlarında Kullanımı
 
-Yani kullanıcı daha önce sisteme giriş yapmış olsa bile erişmek
-istediği kaynağa göre tekrar değerlendirilmelidir.
-
-## 3. Üniversite Ağlarında Kullanımı
-
-Üniversitelerde öğrenci bilgi sistemi, ders kayıtları, sınav notları ve
-personel bilgileri gibi farklı kaynaklar bulunmaktadır.
-
-Bu kaynaklara erişirken kullanıcıların yetkisi dikkate alınmalıdır.
+Üniversitelerde öğrenci notları, ders programları, sınav bilgileri ve personel kayıtları gibi birçok farklı bilgi bulunur. Bu bilgilere herkesin ulaşması doğru değildir.
 
 Örneğin:
-- Öğrenci kendi notlarını ve ders programını görüntüleyebilir.
-- Akademisyen kendi sorumlu olduğu derslerle ilgili işlemleri yapabilir.
-- İdari personel görev alanındaki idari kayıtlara erişebilir.
-- Misafir kullanıcı yalnızca herkese açık bilgileri görüntüleyebilir.
 
-Bu şekilde her kullanıcıya yalnızca ihtiyaç duyduğu erişim haklarının
-verilmesi amaçlanır.
+Öğrenci kendi notlarını ve ders programını görebilmelidir.
 
-## 4. Projede Kullanılan Güvenlik Kontrolleri
+Akademisyen sorumlu olduğu dersleri görüntüleyebilmeli ve not işlemlerini yapabilmelidir.
 
-Bu projede Zero Trust yaklaşımını göstermek için dört temel kontrol
-üzerinde çalışılmıştır:
+İdari personel kendi görev alanındaki kayıtlara ulaşabilmelidir.
 
-- Kullanıcı kontrolü: Sisteme kayıtlı olmayan kullanıcıların erişimi
-  reddedilir.
-- MFA kontrolü: Çok faktörlü doğrulamanın başarılı olup olmadığı
-  örnek verilerle kontrol edilir.
-- Cihaz kontrolü: Kullanılan cihazın güvenilir olup olmadığı
-  simüle edilir.
-- Yetki kontrolü: Kullanıcının rolüne göre yapmak istediği işleme
-  izin verilip verilmeyeceği değerlendirilir.
+Misafir kullanıcılar ise sadece herkese açık bilgileri görebilmelidir.
 
-Ayrıca öğrencilerin yalnızca kendi notlarına erişebilmesi için
-kullanıcıya ait kayıt kontrolü eklenmiştir.
+Projede bu rolleri ayrı ayrı ele aldım. Böylece herkesin sadece kendi göreviyle ilgili işlemleri yapmasını amaçladım.
 
-## 5. NIST Belgelerinden Yararlanılması
+4. Projede Kullandığım Güvenlik Kontrolleri
 
-Çalışmamda NIST SP 800-207 belgesinden Zero Trust mimarisinin temel
-yaklaşımını anlamak için yararlandım.
+Projede Sıfır Güven yaklaşımını örneklemek için dört temel kontrol kullandım:
 
-NIST SP 1800-35 belgesi ise Zero Trust mimarisinin uygulanmasına
-yönelik örnek çalışmalar ve uygulama bilgileri içerdiği için
-incelenmiştir.
+Kullanıcı kontrolü: Sistemde kayıtlı olmayan kişilerin erişmesine izin verilmez.
 
-Bu belgelerdeki yaklaşımları temel alarak üniversite ağına uygun
-örnek bir erişim kontrol tasarımı hazırladım.
+MFA kontrolü: Kullanıcının çok faktörlü doğrulama durumuna bakılır. Bu kontrol projede örnek verilerle gösterilmiştir.
 
-## 6. Çalışmanın Sınırlılıkları
+Cihaz kontrolü: Sisteme bağlanan cihazın güvenilir olup olmadığı kontrol edilir. Bu da örnek veriler üzerinden simüle edilmiştir.
 
-Hazırladığım uygulama gerçek bir üniversite ağına bağlı değildir.
-Python kullanılarak hazırlanmış eğitim amaçlı bir simülasyondur.
+Yetki kontrolü: Kullanıcının rolüne göre yapmak istediği işleme izin verilip verilmeyeceğine karar verilir.
 
-MFA ve cihaz güvenilirliği kontrolleri gerçek servisler üzerinden
-değil, örnek kullanıcı değerleri üzerinden yapılmaktadır.
+Bunlara ek olarak öğrencilerin sadece kendi notlarını görebilmesi için kayıt sahibi kontrolü de ekledim.
 
-Gerçek bir sistemde kimlik doğrulama servisi, cihaz güvenlik
-kontrolleri, veri tabanı ve ağ erişim bileşenlerinin de
-kullanılması gerekir.
+5. NIST Belgelerinden Yararlanılması
 
-## 7. Kaynakça
+Projeyi hazırlarken NIST'in Sıfır Güven ile ilgili belgelerinden yararlandım.
 
-1. Rose, S., Borchert, O., Mitchell, S. ve Connelly, S. (2020).
-   Zero Trust Architecture. NIST Special Publication 800-207.
-   https://doi.org/10.6028/NIST.SP.800-207
+NIST SP 800-207 belgesini, Sıfır Güven mimarisinin temel mantığını anlamak için inceledim. NIST SP 1800-35 belgesinden ise bu mimarinin uygulamada nasıl ele alınabileceği konusunda yararlandım.
 
-2. National Institute of Standards and Technology (2025).
-   Implementing a Zero Trust Architecture: High-Level Document.
-   NIST Special Publication 1800-35.
-   https://doi.org/10.6028/NIST.SP.1800-35
+Bu kaynaklarda anlatılan yaklaşımları üniversite ağına uyarlayarak kendi örnek erişim kontrol tasarımımı oluşturdum.
+
+6. Çalışmanın Sınırlılıkları
+
+Hazırladığım proje gerçek bir üniversite ağına bağlı değildir. Python ile geliştirdiğim eğitim amaçlı bir simülasyondur.
+
+MFA ve cihaz güvenilirliği kontrolleri gerçek sistemler üzerinden yapılmamaktadır. Bunlar program içerisinde örnek kullanıcı bilgileriyle gösterilmektedir.
+
+Gerçek bir üniversitede kullanılabilmesi için merkezi kimlik doğrulama sistemi, gerçek MFA hizmeti, cihaz güvenliği kontrolleri ve ağ altyapısıyla bağlantı kurulması gerekir.
+
+7. Kaynakça
+
+Rose, S., Borchert, O., Mitchell, S. ve Connelly, S. (2020). Zero Trust Architecture. NIST Special Publication 800-207.
+https://doi.org/10.6028/NIST.SP.800-207
+
+National Institute of Standards and Technology (2025). Implementing a Zero Trust Architecture: High-Level Document. NIST Special Publication 1800-35.
+https://doi.org/10.6028/NIST.SP.1800-35
+
+
+
