@@ -77,15 +77,18 @@ MFA ve cihaz güvenilirliği kontrolleri örnek verilerle yapılmaktadır. Gerç
 
 7. Zero Trust Mimari Diyagramı
 
-Aşağıdaki diyagramda üniversite ağı için hazırladığım örnek mimari gösterilmektedir.
+## 7. Sıfır Güven Mimari Diyagramı
 
-flowchart TD
+Aşağıdaki diyagramda üniversite ağı için hazırlanan örnek Sıfır Güven mimarisi gösterilmektedir. Kullanıcıların erişim istekleri kimlik doğrulama ve güvenlik kurallarına göre değerlendirilir.
+
+```mermaid
+graph TD
     U["Üniversite Kullanıcısı"] --> D["Kullanıcı ve Cihaz Bilgileri"]
     D --> A["Kimlik Doğrulama ve MFA"]
-    A --> PE["Policy Engine (PE)"]
+    A --> PE
 
     subgraph PDP["Policy Decision Point (PDP)"]
-        PE
+        PE["Policy Engine (PE)"]
         PA["Policy Administrator (PA)"]
         PE --> PA
     end
@@ -98,6 +101,9 @@ flowchart TD
     R --> S["Öğrenci Bilgi Sistemi"]
     R --> K["Akademik Sistem"]
     R --> P["Personel Bilgi Sistemi"]
+```
+
+Bu mimaride kullanıcı ve cihaz bilgileri kontrol edilir. Kimlik doğrulama ve MFA durumu değerlendirildikten sonra Policy Engine erişim kararını verir. Policy Administrator bu kararı uygulatmak üzere PEP'e iletir. PEP ise erişime izin verir veya erişimi engeller.
 
 
 
