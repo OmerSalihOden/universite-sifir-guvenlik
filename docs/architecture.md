@@ -83,5 +83,6 @@ flowchart TD
     R --> S["Öğrenci Bilgi Sistemi"]
     R --> K["Akademik Sistem"]
     R --> P["Personel Bilgi Sistemi"]
+    ```
 
 

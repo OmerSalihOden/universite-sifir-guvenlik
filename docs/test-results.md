@@ -3,62 +3,61 @@
 
 ## 1. Test Hakkında
 
-Geliştirilen erişim kontrol uygulamasının doğru çalışıp çalışmadığını
-kontrol etmek amacıyla Python unittest modülünü kullandım.
+Bu çalışmada üniversite ağı için hazırlanan erişim kontrol
+prototipinin doğru çalışıp çalışmadığını incelemek amacıyla
+Python unittest modülü kullanılmıştır.
 
-Yaptığım testlerde öğrenci, akademisyen, idari personel ve misafir
-kullanıcıların erişim işlemleri incelendi.
-
-## 2. Test Sonuçları
+## 2. Test Senaryoları
 
 | No | Test Senaryosu | Beklenen Sonuç | Gerçekleşen Sonuç |
 |---|---|---|---|
-| 1 | Akademisyenin not yönetimi | İzin | İzin |
-| 2 | MFA başarısızlığı | Ret | Ret |
-| 3 | Öğrencinin kendi notlarını görmesi | İzin | İzin |
-| 4 | Öğrencinin idari kayıtlara erişmesi | Ret | Ret |
-| 5 | Başka öğrencinin notlarına erişme | Ret | Ret |
-| 6 | Kayıtlı olmayan kullanıcı | Ret | Ret |
-| 7 | Güvenilmeyen cihaz | Ret | Ret |
-| 8 | Öğrencinin ders programını görmesi | İzin | İzin |
-| 9 | Akademisyenin derslerini görmesi | İzin | İzin |
-| 10 | Personelin idari kayıtlara erişmesi | İzin | İzin |
-| 11 | Misafirin genel bilgileri görmesi | İzin | İzin |
-| 12 | Misafirin idari kayıtlara erişmesi | Ret | Ret |
+| 1 | Akademisyenin not yönetimi | İzin | Başarılı |
+| 2 | MFA başarısızlığı | Ret | Başarılı |
+| 3 | Öğrencinin kendi notlarını görmesi | İzin | Başarılı |
+| 4 | Öğrencinin idari kayıtlara erişmesi | Ret | Başarılı |
+| 5 | Başka öğrencinin notlarına erişme | Ret | Başarılı |
+| 6 | Kayıtsız kullanıcının erişimi | Ret | Başarılı |
+| 7 | Güvenilmeyen cihazdan erişim | Ret | Başarılı |
+| 8 | Öğrencinin ders programını görmesi | İzin | Başarılı |
+| 9 | Akademisyenin derslerini görmesi | İzin | Başarılı |
+| 10 | İdari personelin kayıtlara erişmesi | İzin | Başarılı |
+| 11 | Misafirin genel bilgileri görmesi | İzin | Başarılı |
+| 12 | Misafirin idari kayıtlara erişmesi | Ret | Başarılı |
 
-## 3. Genel Sonuç
+## 3. Test Sonuçları
 
-- Toplam test sayısı: 12
-- Başarılı test sayısı: 12
-- Başarısız test sayısı: 0
+Python üzerinde toplam 12 otomatik test çalıştırılmıştır.
 
-Testler yerel bilgisayarda çalıştırılmış ve bütün senaryolar
-başarıyla tamamlanmıştır.
+- Toplam test: 12
+- Başarılı test: 12
+- Başarısız test: 0
 
 ## 4. Değerlendirme
 
-Test sonuçlarına göre uygulama, kullanıcı rollerine göre
-tanımlanan erişim kurallarını doğru şekilde uygulamıştır.
+Testlerde öğrenci, akademisyen, idari personel ve misafir
+rollerinin erişim hakları kontrol edilmiştir.
 
-Öğrencinin başka bir öğrencinin notlarına erişmesi ve misafirin
-idari kayıtlara ulaşması engellenmiştir.
+Yetkisiz kullanıcıların, MFA doğrulaması başarısız olanların
+ve güvenilir olmayan cihazların erişim talepleri reddedilmiştir.
 
-MFA doğrulaması başarısız olduğunda ve cihaz güvenilir
-olmadığında da erişim reddedilmiştir.
+Test sonuçları, hazırlanan prototipin tanımlanan erişim
+kurallarına uygun çalıştığını göstermektedir.
 
-## 5. Çalışmadan Çıkarılan Sonuçlar
+## 5. Çıkarımlar
 
-1. Kullanıcıların yetkilerine göre farklı erişim haklarına sahip
-   olması, üniversite bilgilerinin korunması açısından önemlidir.
+1. Kullanıcıların görevlerine göre farklı yetkilere sahip olması,
+   üniversite sistemlerindeki bilgilerin korunmasına yardımcı olur.
 
 2. Kullanıcının rolü uygun olsa bile MFA ve cihaz güvenilirliği
-   kontrollerinin yapılması ek güvenlik sağlar.
+   kontrolleri başarısız olduğunda erişimin reddedilmesi gerekir.
 
 ## 6. Sınırlılıklar
 
-Bu çalışma eğitim amaçlı bir Python simülasyonudur.
-Gerçek bir üniversite ağına bağlanmamaktadır.
+Bu testler gerçek bir üniversite ağı üzerinde değil,
+Python ile hazırlanan eğitim amaçlı simülasyonda yapılmıştır.
 
-MFA ve cihaz güvenilirliği örnek verilerle temsil edilmiştir.
-Gerçek bir sistemde kimlik doğrulama servisleri, cihaz
-güvenlik kontrolleri ve merkezi erişim yönetimi gerekir.
+MFA ve cihaz güvenilirliği gerçek servisler üzerinden
+doğrulanmamaktadır. Bu nedenle sonuçlar gerçek bir ağın
+güvenli olduğunu kanıtlamaz.
+
+
