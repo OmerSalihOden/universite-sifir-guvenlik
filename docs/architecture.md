@@ -75,11 +75,9 @@ Bu proje, Zero Trust yaklaşımını daha iyi anlamak ve örneklemek için hazı
 
 MFA ve cihaz güvenilirliği kontrolleri örnek verilerle yapılmaktadır. Gerçek bir sistemde bu kontrollerin çalışması için ilgili güvenlik servislerinin ve ağ altyapısının kurulması gerekir.
 
-7. Zero Trust Mimari Diyagramı
-
 ## 7. Sıfır Güven Mimari Diyagramı
 
-Aşağıdaki diyagramda üniversite ağı için hazırlanan örnek Sıfır Güven mimarisi gösterilmektedir. Kullanıcıların erişim istekleri kimlik doğrulama ve güvenlik kurallarına göre değerlendirilir.
+Aşağıdaki diyagramda üniversite ağı için hazırlanan örnek Sıfır Güven mimarisi gösterilmektedir.
 
 ```mermaid
 graph TD
@@ -104,6 +102,5 @@ graph TD
 ```
 
 Bu mimaride kullanıcı ve cihaz bilgileri kontrol edilir. Kimlik doğrulama ve MFA durumu değerlendirildikten sonra Policy Engine erişim kararını verir. Policy Administrator bu kararı uygulatmak üzere PEP'e iletir. PEP ise erişime izin verir veya erişimi engeller.
-
 
 
