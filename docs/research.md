@@ -2,13 +2,13 @@
 
 ## 1. Çalışmanın Amacı
 
-Bu projeye başlarken farklı yetkiye sahip kişiler tarafından ortak kullanılan üniversite bilgi sisteminin halihazırda ne tür bir güvenlik sistemine sahip olduğunu ve nasıl daha geliştirilebileceğini düşünerek araştırmaya başladım.Üniversitede öğrenciler, akademisyenler, idari personel ve misafirler farklı sistemi kullanıyor ancak herkesin her bilgiye ulaşabilmesi güvenlik açısından sorun oluşturabilir.
+Bu projeye başlarken farklı yetkiye sahip kişiler tarafından ortak kullanılan üniversite bilgi sisteminin halihazırda ne tür bir güvenlik sistemine sahip olduğunu ve nasıl daha geliştirilebileceğini düşünerek araştırmaya başladım. Üniversitede öğrenciler, akademisyenler, idari personel ve misafirler farklı sistemi kullanıyor ancak herkesin her bilgiye ulaşabilmesi güvenlik açısından sorun oluşturabilir.
 
-Ben de bu soruna çözüm olarak Zero Trust(Sıfır Güven) mimarisini ele aldım.Amacım kullanıcıların yetkisinin ne olduğunu ve sadece gerekli bilgilere erişmesini sağlayan sistemi oluşturmaktı.
+Ben de bu soruna çözüm olarak Zero Trust (Sıfır Güven) mimarisini ele aldım. Amacım kullanıcıların yetkisinin ne olduğunu ve sadece gerekli bilgilere erişmesini sağlayan sistemi oluşturmaktı.
 
 ## 2. Zero Trust Nedir?
 
-Zero Trust, Türkçede sıfır güven anlamına gelir. Bu yaklaşımın ana fikri, sisteme bağlanan herkese doğrudan güvenip kapıları açmamasıdır.Yani bir kullanıcının üniversite ağına bağl olması onun bütün bilgilere erişebileceği anlamına gelmemektedir.
+Zero Trust, Türkçede sıfır güven anlamına gelir. Bu yaklaşımın ana fikri, sisteme bağlanan herkese doğrudan güvenip kapıları açmamasıdır.Yani bir kullanıcının üniversite ağına bağlı olması onun bütün bilgilere erişebileceği anlamına gelmemektedir.
 
 NIST'in SP 800-207 belgesinde de kullanıcıların ve cihazların doğrulanması, erişim izinlerinin kontrol edilmesi ve kaynakların korunması gibi konular anlatılmaktadır.
 
