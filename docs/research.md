@@ -1,4 +1,4 @@
-#Sıfır Güven (Zero Trust) Yaklaşımı Araştırması
+# Sıfır Güven (Zero Trust) Yaklaşımı Araştırması
 
 ## 1. Çalışmanın Amacı
 
