@@ -2,7 +2,7 @@
 
 ## 1. Mimari Hakkında
 
-Zero Trust, yani sıfır güven bir ağa bağlanan herkese doğrudan güvenilmemesi gerektiğini savunan, bağlandıktan sonra bile zaman zaman çok faktörlü kimlik doğrulaması yapan bir güvenlik yaklaşımıdır.
+Zero Trust, yani sıfır güven, bir ağa bağlanan herkese doğrudan güvenilmemesi gerektiğini savunan bir güvenlik yaklaşımıdır. Kullanıcı sisteme giriş yaptıktan sonra bile her erişim isteği, hangi bilgiye ulaşmak istediğine göre ayrıca kontrol edilir.
 
 Bu projemde, üniversite ağı için örnek bir Zero Trust mimarisi hazırladım. Üniversitedeki öğrenci, akademisyen, idari personel ve misafir kullanıcıların hangi bilgilere yetkileri doğrultusunda erişebileceğini belirli kurallara göre kontrol ettim.
 
