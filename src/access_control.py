@@ -72,6 +72,7 @@ def check_access(username, action, record_owner=None):
 
 
 if __name__ == "__main__":
+    print("ÜNİVERSİTE SIFIR GÜVEN")
 
     print("---------------------")
 
