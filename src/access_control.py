@@ -1,5 +1,5 @@
 
-# UNIVERSITY ZERO TRUST
+# ÜNİVERSİTE SIFIR GÜVEN 
 # Üniversite Ağları İçin Erişim Kontrol Simülasyonu
 
 users = {
@@ -73,7 +73,6 @@ def check_access(username, action, record_owner=None):
 
 if __name__ == "__main__":
 
-    print("UNIVERSITY ZERO TRUST")
     print("---------------------")
 
     print(
