@@ -2,13 +2,13 @@
 
 ## 1. Proje Hakkında
 
-Bu proje, üniversite ağlarında kullanıcıların ve cihazların erişimlerini kontrol etmek için Sıfır Güven (Zero Trust) yaklaşımını temel alan eğitim amaçlı bir Python simülasyonudur.
+Bu projede, üniversite ağlarında kullanıcıların ve cihazların erişimlerini kontrol etmek için Sıfır Güven (Zero Trust) yaklaşımını temel alan eğitim amaçlı bir Python simülasyonu hazırladım.
 
-Sıfır Güven yaklaşımında hiçbir kullanıcıya veya cihaza doğrudan güvenilmez. Her erişim isteği belirlenen güvenlik kurallarına göre değerlendirilir.Kullanıcı sisteme giriş yaptıktan sonra bile kontrol mekanizması devam eder.
+Sıfır Güven yaklaşımında hiçbir kullanıcıya veya cihaza doğrudan güvenilmez. Her erişim isteği belirlenen güvenlik kurallarına göre değerlendirilir. Kullanıcı sisteme giriş yaptıktan sonra bile kontrol mekanizması devam eder.
 
 ## 2. Projenin Amacı
 
-Projenin amacı, üniversite bilgi sistemlerinde öğrenci, akademisyen, idari personel ve misafir kullanıcıların yalnızca yetkili oldukları kaynaklara erişmesini sağlamaktır.
+Bu projenin amacı, üniversite bilgi sistemlerinde öğrenci, akademisyen, idari personel ve misafir kullanıcıların yalnızca yetkili oldukları kaynaklara erişmesini sağlamaktır.
 
 Bu amaçla:
 - Kullanıcının kimliği kontrol edilir.
@@ -27,7 +27,7 @@ Bu amaçla:
 
 ## 4. Proje Dosya Yapısı
 
-src klasöründe Python kodu, tests klasöründe testler, docs klasöründe ise araştırma, mimari, yetki tablosu ve test sonuçları bulunuyor.
+src klasöründe Python kodu, tests klasöründe testler, docs klasöründe ise araştırma, mimari, yetki tablosu ve test sonuçları bulunmaktadır.
 
 ## 5. Programın Çalıştırılması
 
@@ -45,12 +45,7 @@ python -m unittest discover -s tests -v
 
 ## 6. Test Sonuçları
 
-Proje kapsamında 12 farklı test senaryosu uygulanmıştır.
-
-Son test çalıştırmasında:
-- Toplam test: 12
-- Başarılı test: 12
-- Başarısız test: 0
+Projede uyguladığım 12 farklı testin tamamı başarılı olmuştur.
 
 Test sonuçlarının ayrıntıları `docs/test-results.md` dosyasında bulunmaktadır.
 
@@ -66,4 +61,6 @@ Projenin araştırma bölümü ve yararlanılan NIST kaynakları ise `docs/resea
 
 ## 9. Sonuç
 
-Bu proje ile Sıfır Güven yaklaşımının üniversite ağlarında erişim kontrolü amacıyla nasıl kullanılabileceği Python üzerinden örneklendirilmiştir. Yapılan 12 testin başarılı olması, tanımlanan erişim kurallarının simülasyon içerisinde beklendiği gibi çalıştığını göstermektedir. Ancak bu sonuçlar gerçek bir üniversite ağında güvenliğin sağlandığını kanıtlamaz.
+Bu proje ile Sıfır Güven yaklaşımının üniversite ağlarında erişim kontrolü amacıyla nasıl kullanılabileceğini Python üzerinden örneklendirdim. Yapılan 12 testin başarılı olması, tanımlanan erişim kurallarının simülasyon içerisinde beklendiği gibi çalıştığını göstermektedir. Ancak bu sonuçlar gerçek bir üniversite ağında güvenliğin sağlandığının kanıtı değildir.
+
+
