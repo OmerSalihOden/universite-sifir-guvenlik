@@ -27,24 +27,7 @@ Bu amaçla:
 
 ## 4. Proje Dosya Yapısı
 
-```text
-universite-sifir-guvenlik/
-│
-├── docs/
-│   ├── access-matrix.md
-│   ├── architecture.md
-│   ├── research.md
-│   └── test-results.md
-│
-├── src/
-│   └── access_control.py
-│
-├── tests/
-│   └── test_access_control.py
-│
-├── .gitignore
-└── README.md
-```
+src klasöründe Python kodu, tests klasöründe testler, docs klasöründe ise araştırma, mimari, yetki tablosu ve test sonuçları bulunuyor.
 
 ## 5. Programın Çalıştırılması
 
