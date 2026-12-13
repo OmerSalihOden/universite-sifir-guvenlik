@@ -8,11 +8,11 @@ Ben de bu soruna çözüm olarak Zero Trust (Sıfır Güven) mimarisini ele ald�
 
 ## 2. Zero Trust Nedir?
 
-Zero Trust, Türkçede sıfır güven anlamına gelir. Bu yaklaşımın ana fikri, sisteme bağlanan herkese doğrudan güvenip kapıları açmamasıdır.Yani bir kullanıcının üniversite ağına bağlı olması onun bütün bilgilere erişebileceği anlamına gelmemektedir.
+Zero Trust, Türkçede sıfır güven anlamına gelir. Bu yaklaşımın ana fikri, sisteme bağlanan herkese doğrudan güvenip kapıları açmamasıdır. Yani bir kullanıcının üniversite ağına bağlı olması onun bütün bilgilere erişebileceği anlamına gelmemektedir.
 
 NIST'in SP 800-207 belgesinde de kullanıcıların ve cihazların doğrulanması, erişim izinlerinin kontrol edilmesi ve kaynakların korunması gibi konular anlatılmaktadır.
 
-Kısacası kullanıcı sisteme giriş yaptıktan sonra bile güvenlik doğrulaması bitmemeli,hangi bilgiye ulaşmak istediğine göre kontrol edilmelidir.
+Kısacası kullanıcı sisteme giriş yaptıktan sonra bile güvenlik doğrulaması bitmemeli, hangi bilgiye ulaşmak istediğine göre kontrol edilmelidir.
 
 ## 3. Üniversite Ağlarında Kullanımı
 
